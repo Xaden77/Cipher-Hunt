@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ACCESS DENIED</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; background: #020c02; color: #ff2222; font-family: 'Share Tech Mono', monospace; cursor: crosshair; display: flex; align-items: center; justify-content: center; text-align: center; }
+    body::after { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.15) 4px); pointer-events: none; }
+    body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.85) 100%); pointer-events: none; }
+
+    .container { position: relative; z-index: 10; }
+
+    h1 {
+      font-family: 'VT323', monospace; font-size: 100px;
+      line-height: 1; margin-bottom: 8px;
+      animation: flicker 2.5s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 95%, 100% { opacity: 1; }
+      96%  { opacity: 0.1; }
+      97%  { opacity: 1; }
+      98%  { opacity: 0.2; }
+      99%  { opacity: 1; }
+    }
+
+    .code { font-size: 11px; letter-spacing: 0.4em; color: #660000; margin-bottom: 48px; }
+
+    p { font-size: 13px; letter-spacing: 0.15em; color: #440000; margin-bottom: 24px; line-height: 1.8; }
+    p span { color: #ff2222; }
+
+    a {
+      display: inline-block; padding: 10px 32px;
+      border: 1px solid #660000; color: #ff2222;
+      font-family: 'Share Tech Mono', monospace; font-size: 12px;
+      letter-spacing: 0.3em; text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    a:hover { background: #ff2222; color: #020c02; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="code">ERROR 403 // SEQUENCE VIOLATION</div>
+    <h1>LOCKED</h1>
+    <p>
+      Level <span>{{ "%02d"|format(needed) }}</span> is inaccessible.<br>
+      You must complete the preceding level to proceed.<br>
+      There are no shortcuts.
+    </p>
+    <a href="/level/{{ needed - 1 }}">← RETURN TO LEVEL {{ "%02d"|format(needed - 1) }}</a>
+  </div>
+</body>
+</html>
